@@ -55,6 +55,7 @@ main {
   gap: 12px;
   width: 100%;
 }
+@media (min-width: 700px) { .squads { grid-template-columns: repeat(3, 1fr); } }
 .squadCard {
   display: flex;
   flex-direction: column;
