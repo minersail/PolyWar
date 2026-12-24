@@ -1,0 +1,146 @@
+:root {
+  --bgcolor: #FFFFFF;
+  --midcolor: #D7DADB;
+  --fgcolor: #263545;
+  --accentred: #C4273C;
+  --accentblue: #6DBCDB;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bgcolor);
+  color: var(--fgcolor);
+  font-family: "Montserrat", sans-serif;
+  line-height: 1.5;
+}
+
+h1, h2, p { margin: 0; overflow-wrap: anywhere; }
+h1 { font-size: clamp(24px, 5vw, 34px); line-height: 1.25; border-bottom: 3px solid var(--accentred); }
+h2 { font-size: 20px; }
+
+button, .matButton { cursor: pointer; font-family: inherit; color: var(--fgcolor); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--fgcolor); outline-offset: 2px; }
+
+/***** NAV */
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+}
+.nav a { padding: 10px 14px; text-decoration: none; }
+.nav a:first-child { font-weight: 700; }
+.nav a:hover, .nav a[aria-current] { box-shadow: inset 0 -3px 0 var(--accentblue); }
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px 16px calc(40px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+/***** SQUADS */
+.squads {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+.squadCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 8px;
+  background: none;
+  border: none;
+  box-shadow: 0 1px 4px var(--midcolor);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.squadCard:hover { box-shadow: 0 4px 10px var(--midcolor); }
+.squadCard svg { width: 100%; max-width: 160px; }
+
+svg { display: block; }
+.shape { fill: var(--midcolor); stroke: var(--fgcolor); stroke-width: 3; }
+.mine .shape { fill: var(--accentblue); }
+.grid { fill: none; stroke: var(--midcolor); stroke-width: 2; }
+.lineup { width: 100%; max-width: 600px; }
+
+/***** EDIT */
+.spot { fill: transparent; cursor: pointer; }
+.spot:hover { fill: rgba(109, 188, 219, 0.2); }
+.spot:focus-visible { outline: none; stroke: var(--fgcolor); stroke-width: 6; }
+.editing .shape { pointer-events: none; }
+.editing { touch-action: manipulation; }
+.nameInput {
+  width: 100%;
+  max-width: 420px;
+  padding: 6px;
+  border: none;
+  border-bottom: 3px solid var(--accentred);
+  background: none;
+  color: inherit;
+  font: 700 26px "Montserrat", sans-serif;
+  text-align: center;
+}
+.key { display: grid; gap: 8px; text-align: left; }
+.key div { display: flex; align-items: center; gap: 12px; }
+.key svg { flex: none; width: 32px; }
+
+/***** BUTTONS */
+.buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.matButton {
+  display: inline-block;
+  min-height: 48px;
+  padding: 9px 22px;
+  border: none;
+  background: var(--accentblue);
+  box-shadow: 0 3px 6px var(--midcolor);
+  font-size: 19px;
+  text-decoration: none;
+}
+.matButton.red { background: var(--accentred); color: #FFFFFF; }
+.matButton.plain { background: var(--midcolor); }
+.matButton:disabled { background: var(--midcolor); color: #5b6671; cursor: default; }
+
+/***** BATTLE */
+.battle { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
+.versus { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 12px; font-size: 18px; font-weight: 700; }
+.versus span { padding: 0 6px; overflow-wrap: anywhere; }
+.versus .teamBlue { box-shadow: inset 0 -4px 0 var(--accentblue); }
+.versus .teamRed { box-shadow: inset 0 -4px 0 var(--accentred); }
+.arena { width: 100%; max-width: min(600px, calc(100vh - 300px)); min-width: min(280px, 100%); overflow: hidden; }
+.result { min-height: 40px; font-size: 26px; font-weight: 700; }
+.unit { stroke: black; stroke-width: 3; transition: transform var(--move) , opacity 0.2s; }
+.unit.projectile { transition: transform var(--shot) ease-in; }
+.unit.gone { opacity: 0 !important; }
+.unit.red { fill: var(--accentred); }
+.unit.blue { fill: var(--accentblue); }
+
+.about { max-width: 640px; text-align: left; display: grid; gap: 14px; }
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  max-width: 90vw;
+  padding: 10px 18px;
+  background: var(--fgcolor);
+  color: #FFFFFF;
+  visibility: hidden;
+}
+#toast.show { visibility: visible; }

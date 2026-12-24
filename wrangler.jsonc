@@ -1,0 +1,10 @@
+{
+  // Cloudflare deploys web/ to https://polywar.jkwoo.dev on every push to master.
+  "name": "polywar",
+  "compatibility_date": "2026-12-23",
+  "assets": { "directory": "./web" },
+  "routes": [{ "pattern": "polywar.jkwoo.dev", "custom_domain": true }],
+  // Only polywar.jkwoo.dev is public: no workers.dev address or preview links.
+  "workers_dev": false,
+  "preview_urls": false
+}
